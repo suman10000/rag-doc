@@ -1,0 +1,102 @@
+[
+  {
+    "question": "Which university are the authors of this research paper affiliated with?",
+    "expected_page": 1,
+    "answerable": true
+  },
+  {
+    "question": "How many patient records and sparse diagnostic dimensions does the clinical dataset contain?",
+    "expected_page": 1,
+    "answerable": true
+  },
+  {
+    "question": "What frontend, backend, and processing technologies are listed in the objectives for the healthcare analytics platform?",
+    "expected_page": 1,
+    "answerable": true
+  },
+  {
+    "question": "Which study applied latent class analysis to identify clusters of chronic diseases?",
+    "expected_page": 2,
+    "answerable": true
+  },
+  {
+    "question": "What did Dehghani and Yazdanparast apply Apriori Association Rule Mining to?",
+    "expected_page": 2,
+    "answerable": true
+  },
+  {
+    "question": "Which two authors are cited regarding the computational performance comparison and candidate-free mining of FP-Growth?",
+    "expected_page": 3,
+    "answerable": true
+  },
+  {
+    "question": "What database system is used to store the structured clinical dataset in the proposed architecture?",
+    "expected_page": 3,
+    "answerable": true
+  },
+  {
+    "question": "What is the name of the persistent MySQL database in the Database Layer?",
+    "expected_page": 4,
+    "answerable": true
+  },
+  {
+    "question": "What execution timeout limit was implemented for the Apriori algorithm to protect server health?",
+    "expected_page": 4,
+    "answerable": true
+  },
+  {
+    "question": "What is the Big-O time complexity of the Apriori algorithm compared to FP-Growth?",
+    "expected_page": 4,
+    "answerable": true
+  },
+  {
+    "question": "Which disease combination had the highest raw count in the SQL Aggregation output table?",
+    "expected_page": 5,
+    "answerable": true
+  },
+  {
+    "question": "What were the mean execution times and number of rules found for SQL Aggregation, Apriori, and FP-Growth?",
+    "expected_page": 5,
+    "answerable": true
+  },
+  {
+    "question": "By what percentage did FP-Growth improve algorithmic efficiency over Apriori at the baseline threshold?",
+    "expected_page": 5,
+    "answerable": true
+  },
+  {
+    "question": "What healthcare data standards are mentioned in the Future Work section for direct EHR data transfer?",
+    "expected_page": 6,
+    "answerable": true
+  },
+  {
+    "question": "How did the study ensure ethical compliance regarding patient data privacy?",
+    "expected_page": 6,
+    "answerable": true
+  },
+  {
+    "question": "What was the exact minimum support threshold value used during the baseline Apriori experiment?",
+    "expected_page": null,
+    "answerable": false
+  },
+  {
+    "question": "Which hospital or city were the 33 patient records collected from?",
+    "expected_page": null,
+    "answerable": false
+  },
+  {
+    "question": "What CPU, RAM, and operating system specifications did the test server have?",
+    "expected_page": null,
+    "answerable": false
+  },
+  {
+    "question": "What is the GitHub repository URL where the source code is currently hosted?",
+    "expected_page": null,
+    "answerable": false
+  },
+  {
+    "question": "What grant number or funding agency sponsored this research project?",
+    "expected_page": null,
+    "answerable": false
+  }
+]

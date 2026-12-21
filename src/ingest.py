@@ -1,11 +1,11 @@
-import fitz  # PyMuPDF
+import pymupdf  # PyMuPDF
 from pathlib import Path
 
 
 def extract_pages(pdf_path: str | Path) -> list[dict]:
     """Extract text from each page of a PDF with source metadata."""
     path = Path(pdf_path)
-    doc = fitz.open(path)
+    doc = pymupdf.open(path)
     pages = []
 
     for page_index, page in enumerate(doc):
