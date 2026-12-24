@@ -21,7 +21,8 @@ Ask questions across multiple PDFs and get strictly grounded answers with inline
 
 ## 🌐 Live Demo
 
-> **App URL:** https://rag-docbot1.streamlit.app/
+> 🔗 **App Link:** https://rag-docbot1.streamlit.app/
+
 > *(Note: Free Streamlit Community Cloud apps sleep after inactivity and wake up in a few seconds on visit.)*
 
 ---
