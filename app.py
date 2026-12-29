@@ -95,6 +95,8 @@ if "chunks" not in st.session_state:
     st.session_state.chunks = []
 if "indexed_files" not in st.session_state:
     st.session_state.indexed_files = []
+if "pending_query" not in st.session_state:
+    st.session_state.pending_query = None
 
 
 # Build the FAISS index when the user clicks the button
@@ -114,6 +116,22 @@ if process_clicked:
 
 if st.session_state.indexed_files:
     st.sidebar.caption("Active PDFs: " + ", ".join(st.session_state.indexed_files))
+    with st.sidebar:
+            st.divider()
+            st.header("3. Suggested Questions")
+            st.caption("Click a prompt below to test the app quickly:")
+
+            suggested_prompts = [
+                "What are the key findings or main points?",
+                "What tools, methods, or skills are mentioned?",
+                "What is the capital of France? (tests refusal)",
+            ]
+
+            for prompt_text in suggested_prompts:
+                if st.button(prompt_text, key=f"suggested_{prompt_text}", use_container_width=True):
+                    # Strip the helper label before sending the question to the LLM
+                    clean_question = prompt_text.replace(" (tests refusal)", "")
+                    st.session_state.pending_query = clean_question
 
 
 # --- Render Previous Chat Messages ---
@@ -132,7 +150,11 @@ for msg in st.session_state.messages:
 
 
 # --- Chat Input Box ---
-if query := st.chat_input("Ask a question about your uploaded PDFs..."):
+typed_query = st.chat_input("Ask a question about your uploaded PDFs...")
+query = typed_query or st.session_state.pending_query
+
+if query:
+    st.session_state.pending_query = None
     if st.session_state.index is None:
         st.warning("Upload your PDF(s) in the sidebar and click **Build / Rebuild Index** first.")
         st.stop()
