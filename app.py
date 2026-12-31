@@ -75,7 +75,7 @@ with st.sidebar:
         "Refusal score threshold",
         min_value=0.0,
         max_value=0.60,
-        value=0.30,
+        value=0.20,
         step=0.01,
         help="Questions whose best chunk scores below this are refused immediately.",
     )
@@ -122,8 +122,8 @@ if st.session_state.indexed_files:
             st.caption("Click a prompt below to test the app quickly:")
 
             suggested_prompts = [
-                "What are the key findings or main points?",
-                "What tools, methods, or skills are mentioned?",
+                "Summarize the main results, findings, or conclusions in this document.",
+                "What technologies, algorithms, or methodologies are used?",
                 "What is the capital of France? (tests refusal)",
             ]
 
