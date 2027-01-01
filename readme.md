@@ -44,30 +44,21 @@ Ask questions across multiple PDFs and get strictly grounded answers with inline
 
 ## 🏗 Architecture
 
-```text
-  [ Uploaded PDF(s) ]
-          │
-          ▼
-   src/ingest.py  ──► PyMuPDF extracts text per page + overlapping word chunks
-          │            preserving {chunk_id, source, page, text}
-          ▼
-  src/retriever.py ──► sentence-transformers (all-MiniLM-L6-v2)
-          │            L2-normalized embeddings ──► FAISS IndexFlatIP
-          ▼
-   [ User Query ]  ──► Retrieve top-k chunks + cosine similarity scores
-          │
-          ▼
-  ┌─────────────────────────────────────────────────────────┐
-  │ Layer 1 Refusal: top_score < threshold?                 │
-  │   YES ──► Return "I don't know..." (0 tokens, ~0.01s)   │
-  │   NO  ──► Build labeled [filename, p. X] prompt context │
-  └───────────────────────┬─────────────────────────────────┘
-                          ▼
-  src/generator.py ──► Primary: Groq (openai/gpt-oss-120b)
-          │            Fallback on error: Gemini (gemini-3.1-flash-lite)
-          ▼
-      app.py       ──► Streamlit Chat UI + Inline Citations
-                       + Expandable Sources + Latency & Est. Cost
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    A["PDF Upload"] --> B["PyMuPDF<br/>Extract text + page metadata"]
+    B --> C["Chunking<br/>150 words / 30 overlap"]
+    C --> D["SentenceTransformer<br/>all-MiniLM-L6-v2"]
+    D --> E["FAISS Vector Index<br/>Cosine similarity"]
+    Q["User Question"] --> E
+    E --> F{"Top score >= 0.20?"}
+    F -- "No" --> R["I don't know<br/>(Layer 1 Refusal)"]
+    F -- "Yes" --> G["Groq Primary<br/>openai/gpt-oss-120b"]
+    G -. "On error / rate limit" .-> H["Gemini Fallback<br/>gemini-3.1-flash-lite"]
+    G --> I["Cited Answer + Source Drawer<br/>[filename, p. X]"]
+    H --> I
 ```
 
 ---
