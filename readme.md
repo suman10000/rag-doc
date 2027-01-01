@@ -42,8 +42,6 @@ Ask questions across multiple PDFs and get strictly grounded answers with inline
 
 ---
 
-## 🏗 Architecture
-
 ## 🏗️ Architecture
 
 ```mermaid
